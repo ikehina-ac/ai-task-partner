@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Task Partner - 共創型タスク管理</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <span>AI Partner</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-view="dashboard">
+                    <span class="icon">📅</span>
+                    <span>Dashboard</span>
+                </li>
+                <li data-view="learning">
+                    <span class="icon">🎓</span>
+                    <span>Learning Mode</span>
+                </li>
+                <li data-view="settings">
+                    <span class="icon">⚙️</span>
+                    <span>Settings</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1>Daily Dashboard</h1>
+                    <p class="subtitle">AIと協力して目標を達成しましょう</p>
+                </div>
+                <div class="header-right">
+                    <button id="add-task-btn" class="btn-primary">+ New Task</button>
+                    <div class="user-profile"></div>
+                </div>
+            </header>
+
+            <div id="dashboard-view" class="dashboard-grid">
+                <!-- Task Pool (2/3) -->
+                <section class="task-pool-container">
+                    <div class="section-header">
+                        <h2>Task Pool</h2>
+                        <div class="filter-controls">
+                            <span class="active" data-filter="all">All</span>
+                            <span data-filter="admin" data-type="category">Category (Admin)</span>
+                            <span data-filter="learning" data-type="category">Category (Learning)</span>
+                            <span data-filter="high" data-type="priority">Priority (High)</span>
+                        </div>
+                    </div>
+                    <div id="task-list" class="task-list">
+                        <!-- Task blocks will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Daily Timeline (1/3) -->
+                <section class="timeline-container">
+                    <div class="section-header">
+                        <h2>Today's Plan</h2>
+                        <button id="ai-plan-btn" class="btn-secondary">✨ AI Auto Plan</button>
+                    </div>
+                    <div class="timeline-wrapper">
+                        <div id="timeline" class="timeline">
+                            <!-- Time slots (0-23) -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="learning-view" class="learning-container hidden">
+                <div class="learning-header">
+                    <h2>Learning Strategy: <span id="current-learning-title">未選択</span></h2>
+                    <div class="proficiency-bar-wrapper">
+                        <span>習熟度</span>
+                        <div class="proficiency-bar">
+                            <div id="proficiency-fill" style="width: 30%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="learning-grid">
+                    <div class="skeleton-note glass">
+                        <h3>🌿 AIによる「最初の一歩」解説</h3>
+                        <div id="skeleton-content">
+                            学習タスクを配置するとここに「骨組み」が表示されます。
+                        </div>
+                    </div>
+                    <div class="test-area glass">
+                        <h3>📝 理解度チェック</h3>
+                        <div id="quiz-content">
+                            学習の進捗に合わせてクイズが出題されます。
+                        </div>
+                        <button id="exam-suggest-btn" class="btn-primary disabled" disabled>🎓 試験への挑戦を提案</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div id="task-modal" class="modal glass large">
+            <h3>✨ タスクのインポート・登録</h3>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2">
+                        <label>メインタスク名</label>
+                        <input type="text" id="task-title" placeholder="（例）社内会議の議事録作成プロジェクト">
+                    </div>
+                    <div class="form-group" style="flex: 1">
+                        <label>カテゴリー</label>
+                        <select id="task-category">
+                            <option value="admin">事務・業務</option>
+                            <option value="learning">学習・研究</option>
+                            <option value="project">プロジェクト</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="flex: 1">
+                        <label>新しいカテゴリーを追加</label>
+                        <div style="display: flex; gap: 5px">
+                            <input type="text" id="new-category-name" placeholder="例: 副業">
+                            <button id="add-category-btn" class="btn-icon"
+                                style="background: var(--primary); color: white; border-radius: 8px">＋</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>優先度</label>
+                        <select id="task-priority">
+                            <option value="low">Low (低)</option>
+                            <option value="medium" selected>Medium (中)</option>
+                            <option value="high">High (高)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>期限</label>
+                        <input type="date" id="task-deadline">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>表形式データの貼り付け（CSV または TSV）</label>
+                    <p style="font-size: 0.7rem; color: var(--text-dim); margin-bottom: 0.5rem">
+                        構成: [No] [内容] [担当] [フレームワーク] [AIモデル] [プロンプト] [期限目安] を貼り付けてください。
+                    </p>
+                    <textarea id="task-import-data" rows="8"
+                        placeholder="No,内容,担当,フレームワーク,AIモデル,プロンプト,期限目安&#10;1,事前準備,人間,PREP法,-,-,開始30分前&#10;2,録音/メモ,人間,5W1H,-,-,終了時&#10;3,構造化,AI,空・雨・傘,GPT-4,「整理して...」,終了後60分以内"></textarea>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="modal-cancel" class="btn-text">キャンセル</button>
+                <button id="modal-submit" class="btn-primary">タスクを生成してインポート</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
