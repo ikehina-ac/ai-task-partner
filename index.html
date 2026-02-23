@@ -15,28 +15,6 @@
 
 <body>
     <div class="app-container">
-        <!-- Sidebar Navigation -->
-        <nav class="sidebar">
-            <div class="logo">
-                <div class="logo-icon"></div>
-                <span>AI Partner</span>
-            </div>
-            <ul class="nav-links">
-                <li class="active" data-view="dashboard">
-                    <span class="icon">📅</span>
-                    <span>Dashboard</span>
-                </li>
-                <li data-view="learning">
-                    <span class="icon">🎓</span>
-                    <span>Learning Mode</span>
-                </li>
-                <li data-view="settings">
-                    <span class="icon">⚙️</span>
-                    <span>Settings</span>
-                </li>
-            </ul>
-        </nav>
-
         <!-- Main Content Area -->
         <main class="main-content">
             <header class="top-header">
@@ -46,7 +24,6 @@
                 </div>
                 <div class="header-right">
                     <button id="add-task-btn" class="btn-primary">+ New Task</button>
-                    <div class="user-profile"></div>
                 </div>
             </header>
 
@@ -79,33 +56,6 @@
                         </div>
                     </div>
                 </section>
-            </div>
-
-            <div id="learning-view" class="learning-container hidden">
-                <div class="learning-header">
-                    <h2>Learning Strategy: <span id="current-learning-title">未選択</span></h2>
-                    <div class="proficiency-bar-wrapper">
-                        <span>習熟度</span>
-                        <div class="proficiency-bar">
-                            <div id="proficiency-fill" style="width: 30%"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="learning-grid">
-                    <div class="skeleton-note glass">
-                        <h3>🌿 AIによる「最初の一歩」解説</h3>
-                        <div id="skeleton-content">
-                            学習タスクを配置するとここに「骨組み」が表示されます。
-                        </div>
-                    </div>
-                    <div class="test-area glass">
-                        <h3>📝 理解度チェック</h3>
-                        <div id="quiz-content">
-                            学習の進捗に合わせてクイズが出題されます。
-                        </div>
-                        <button id="exam-suggest-btn" class="btn-primary disabled" disabled>🎓 試験への挑戦を提案</button>
-                    </div>
-                </div>
             </div>
         </main>
     </div>

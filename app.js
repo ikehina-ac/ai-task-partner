@@ -393,12 +393,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    aiPlanBtn.addEventListener('click', () => {
-        let currentSlot = 18; // 9:00 AM
-        tasks.forEach(task => { task.subtasks.forEach(sub => { if (sub.scheduledSlot === null && currentSlot < 48) { sub.scheduledSlot = currentSlot; currentSlot += sub.duration; } }); });
-        renderTimeline(); renderTaskPool();
-    });
-
     initTimeline();
     renderTaskPool();
 });

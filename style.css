@@ -1,3 +1,4 @@
+/* Global Vars Adjustment */
 :root {
     --primary: #6366f1;
     --primary-light: #818cf8;
@@ -7,7 +8,6 @@
     --glass-border: rgba(255, 255, 255, 0.1);
     --text-main: #f8fafc;
     --text-dim: #94a3b8;
-    --sidebar-width: 260px;
     --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 }
 
@@ -35,67 +35,21 @@ body {
     overflow: hidden;
 }
 
-@media (max-width: 1024px) {
-    :root {
-        --sidebar-width: 80px;
-    }
-
-    .logo span,
-    .nav-links span:not(.icon) {
-        display: none;
-    }
-
-    .sidebar {
-        padding: 2rem 1rem;
-        align-items: center;
-    }
-
-    .nav-links li {
-        justify-content: center;
-        padding: 0.75rem;
-    }
-}
-
-/* Sidebar */
-.sidebar {
-    width: var(--sidebar-width);
-    background: var(--glass);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-right: 1px solid var(--glass-border);
-    padding: 2rem 1.5rem;
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 2rem;
     display: flex;
     flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
 }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 3rem;
-    font-family: 'Outfit';
-    background: linear-gradient(to right, var(--primary), var(--secondary));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.nav-links {
-    list-style: none;
-}
-
-.nav-links li {
-    padding: 0.75rem 1rem;
-    margin-bottom: 0.5rem;
-    border-radius: 12px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    transition: all 0.3s ease;
-    color: var(--text-dim);
+@media (max-width: 768px) {
+    .main-content {
+        padding: 1rem;
+        overflow-y: auto;
+    }
 }
 
 .nav-links li:hover,
